@@ -3,15 +3,15 @@ import torch
 import numpy as np 
 import pandas as pd
 import matplotlib.pyplot as plt
-import AnalysisFunctions as AF
-from Preprocessing import DatasetGrayscale
+import CharacterClassification.AnalysisFunctions as AF
+from CharacterClassification.Preprocessing import DatasetGrayscale
 import torch.nn as nn
-from Models.Model2.Training import Model2
+from CharacterClassification.Models.Model2.Training import Model2
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 #Load the model
 model = Model2(num_classes=94)
-model.load_state_dict(torch.load('Models/Model2/model2.pth'))
+model.load_state_dict(torch.load('CharacterClassification/Models/Model2/model2.pth'))
 model = model.to(device)
 
 
@@ -26,7 +26,7 @@ predictions_raw = AF.get_predictions(model, test_loader, device,class_names=Data
 predictions = predictions_raw['Full Dataframe']
 #Accuracy of 98.42%
 print(str(round(predictions['AccuratePrediction'].mean()*100,4))+'% accuracy on test set')
-class_accuracies = predictions.groupby('True').mean('AccuratePrediction').sort_values('AccuratePrediction')['AccuratePrediction']
+class_accuracies = predictions.groupby('True')['AccuratePrediction'].mean().sort_values()
 
 #For each class, get the class it was most confused with
 confusion_matrix = pd.crosstab(predictions['True'], predictions['Predicted'], rownames=['Actual'], colnames=['Predicted'], normalize='index')
