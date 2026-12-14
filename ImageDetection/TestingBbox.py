@@ -19,7 +19,7 @@ sample_images = [f'img{n}.png' for n in sample_points]
 for class_ in classes:
     for sample_image in sample_images:
         img_filepath = f"{data_filepath}/{class_}/{sample_image}"
-        bbox = bbox_generation(img_filepath)
+        bbox = bbox_generation(img_filepath)['bbox']
 
         img = Image.open(img_filepath).convert('L')
         img_draw = ImageDraw.Draw(img)
